@@ -1,0 +1,67 @@
+---
+// Plano real del casco: edificios y río de OpenStreetMap (public/toledo.svg)
+---
+
+<div
+  class="toledo tile grain col-span-12 md:col-span-5 aspect-[520/430] md:aspect-auto md:min-h-[24rem] lg:min-h-[27rem]"
+>
+  <img src="/toledo.svg" alt="" class="plan" />
+  <a
+    href="https://www.google.com/maps/place/Toledo"
+    target="_blank"
+    rel="noopener noreferrer"
+    data-cursor-label="Mapa"
+    class="place group"
+  >
+    <span
+      class="rounded-full bg-paper px-4 py-2 text-ink text-base font-medium group-hover:text-accent transition-colors"
+    >
+      Toledo, España
+    </span>
+  </a>
+  <a
+    href="https://www.openstreetmap.org/copyright"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="credit"
+  >
+    © OpenStreetMap
+  </a>
+</div>
+
+<style>
+  .toledo {
+    background-color: #cf5330;
+  }
+  .plan {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+  /* el grano va por encima del plano */
+  .toledo::before {
+    z-index: 1;
+  }
+  .place {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.25rem;
+  }
+  .credit {
+    position: absolute;
+    right: 1.25rem;
+    top: 1.25rem;
+    z-index: 3;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: rgb(var(--paper));
+    color: rgb(var(--ink));
+    font-size: 0.6875rem;
+  }
+</style>

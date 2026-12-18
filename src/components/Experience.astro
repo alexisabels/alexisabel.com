@@ -1,16 +1,19 @@
 ---
+// Color de la marca en la esquina de cada tesela: wash en claro, tint en oscuro
 const JOBS = [
   {
     company: "Agencia de Transformación Digital de Castilla-La Mancha",
     role: "Software Developer",
     location: "Toledo",
-    period: "dic 2025 — hoy",
+    period: "dic 2025 – hoy",
     description:
       "Desarrollo de soluciones de administración electrónica para la Dirección General de Digitalización e Inteligencia Artificial de Castilla-La Mancha. Diseño e integro agentes de IA en el ciclo de vida del desarrollo.",
     href: "https://agenciatd.castillalamancha.es/",
     hrefLabel: "agenciatd.castillalamancha.es",
-    logo: "/logos/atd.svg",
-    logoDark: "/logos/atd-dark.svg",
+    logo: "/logos/atd.png",
+    tint: "#4a6fa5",
+    wash: "#8db4ee",
+    logoDark: "/logos/atd-dark.png",
     logoAlt: "Logo Agencia de Transformación Digital de Castilla-La Mancha",
     logoBox: "h-16 md:h-[4.5rem] w-40 md:w-48",
   },
@@ -18,47 +21,60 @@ const JOBS = [
     company: "Delógica (Santander US)",
     role: "Junior Software Developer",
     location: "Madrid",
-    period: "oct 2025 — dic 2025",
+    period: "oct 2025 – dic 2025",
     description:
       "Desarrollador Java/Spring para Banco Santander USA. Migración de desarrollos antiguos (APIs y microservicios) desde Mulesoft y creación de nuevos desarrollos en Spring. Formación específica en Mulesoft y arquitectura de software.",
     href: "https://www.delogica.com/",
     hrefLabel: "delogica.com",
-    logo: "/logos/delogica.png",
+    logo: "/logos/delogica-light.png",
+    logoDark: "/logos/delogica.png",
+    tint: "#f07a3a",
+    wash: "#ffa566",
     logoAlt: "Logo Delógica",
-    lightShadow: true,
   },
   {
     company: "Externa Ingenieros Consultores",
     role: "Responsable de desarrollo · Gestión de proyectos",
     location: "Toledo",
-    period: "abr 2022 — hoy",
+    period: "abr 2022 – hoy",
     description:
       "Colaboración en procesos internos de consultoría, gestión documental y seguimiento de proyectos. Desarrollo de una plataforma de cumplimiento normativo utilizada por múltiples empresas, así como de sistemas internos relacionados con auditorías y gestión. Participación en el desarrollo del portal Excertia, una plataforma que conecta empresas con sistemas de gestión certificados (calidad, medio ambiente, seguridad laboral) con clientes que buscan proveedores certificados.",
     href: "https://www.externaconsultores.com/",
     hrefLabel: "externaconsultores.com",
-    logo: "/logos/externa.jpg",
+    logo: "/logos/externa.svg",
+    logoDark: "/logos/externa-dark.svg",
+    tint: "#8c0000",
+    wash: "#d98a96",
     logoAlt: "Logo Externa Ingenieros Consultores",
   },
   {
     company: "Mutuamad Motor Network (Aurgi & Motortown)",
     role: "Frontend Developer",
     location: "Madrid",
-    period: "abr 2024 — jun 2024",
+    period: "abr 2024 – jun 2024",
     description:
       "Formé parte del equipo de frontend. Trabajé en la mejora de componentes de la aplicación y fui responsable del 98% del coverage de pruebas en React con React Testing Library y Jest.",
     href: "https://www.aurgi.com/",
     hrefLabel: "aurgi.com",
     logo: "/aurgi.png",
+    tint: "#2f6db5",
+    wash: "#74bdf2",
     logoAlt: "Logo Aurgi",
   },
 ];
 ---
 
-<ol class="flex flex-col border-t border-hairline">
+<ol class="bento">
   {
-    JOBS.map((job) => (
-      <li class="grid grid-cols-12 gap-4 md:gap-8 py-10 md:py-12 border-b border-hairline">
-        <div class="col-span-12 md:col-span-3 flex md:flex-col gap-4 md:gap-4 items-start">
+    JOBS.map((job, i) => (
+      <li
+        class:list={[
+          "job tile grain col-span-12 flex flex-col gap-6 p-6 md:p-8",
+          i % 2 === 0 ? "lg:col-span-7" : "lg:col-span-5",
+        ]}
+        style={`--tint:${job.tint};--wash:${job.wash}`}
+      >
+        <div class="flex flex-col sm:flex-row items-start justify-between gap-4 sm:gap-6">
           <div
             class:list={[
               "flex items-center justify-start shrink-0",
@@ -69,10 +85,7 @@ const JOBS = [
               src={job.logo}
               alt={job.logoAlt}
               loading="lazy"
-              class:list={[
-                "max-h-full max-w-full object-contain object-left opacity-85 block dark:hidden",
-                job.lightShadow && "logo-light-outline",
-              ]}
+              class="max-h-full max-w-full object-contain object-left block dark:hidden"
             />
             <img
               src={job.logoDark || job.logo}
@@ -81,43 +94,73 @@ const JOBS = [
               class="max-h-full max-w-full object-contain object-left opacity-90 hidden dark:block"
             />
           </div>
-          <div class="flex flex-col gap-0.5 md:mt-2">
-            <span class="text-ink text-sm font-mono tabular">{job.period}</span>
+          <div class="flex flex-col gap-0.5 sm:text-right">
+            <span class="text-ink text-sm font-medium tabular">{job.period}</span>
             <span class="text-ink-muted text-sm">{job.location}</span>
           </div>
         </div>
 
-        <div class="col-span-12 md:col-span-9 flex flex-col gap-4">
-          <div>
-            <h3 class="text-ink font-semibold text-2xl md:text-3xl leading-[1.1] tracking-tight2">
-              {job.company}
-            </h3>
-            <p class="text-ink-muted text-base mt-1.5">{job.role}</p>
-          </div>
-
-          <p class="text-ink text-base md:text-lg leading-[1.6] max-w-2xl">
-            {job.description}
-          </p>
-
-          <a
-            href={job.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 text-accent text-sm hover:underline underline-offset-4 w-fit font-mono"
-          >
-            <span>{job.hrefLabel}</span>
-            <span aria-hidden="true">↗</span>
-          </a>
+        <div>
+          <h3 class="text-ink font-semibold text-2xl md:text-[1.75rem] leading-[1.1] tracking-tight2">
+            {job.company}
+          </h3>
+          <p class="text-ink-muted text-base mt-1.5">{job.role}</p>
         </div>
+
+        <p class="text-ink text-base leading-[1.6] max-w-2xl">
+          {job.description}
+        </p>
+
+        <a
+          href={job.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-auto inline-block text-accent text-sm hover:underline underline-offset-4 w-fit font-medium"
+        >
+          <span class="[overflow-wrap:anywhere]">{job.hrefLabel}</span>
+        </a>
       </li>
     ))
   }
 </ol>
 
 <style>
-  .logo-light-outline {
-    filter:
-      drop-shadow(0 0 0.5px rgba(0, 0, 0, 0.55))
-      drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.35));
+  .job {
+    --glow: 70% 65% at 100% 0%;
+    background-image: radial-gradient(
+      var(--glow),
+      color-mix(in srgb, var(--wash) 34%, transparent),
+      transparent 100%
+    );
+  }
+  /* En claro el grano se pinta con el color de la marca: en gris parecía suciedad.
+     Se apaga a la vez que el velo para no llegar al texto. */
+  .job::before {
+    background: var(--wash);
+    mix-blend-mode: normal;
+    opacity: 0.5;
+    -webkit-mask-image: var(--speckle), radial-gradient(var(--glow), #000, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: var(--speckle), radial-gradient(var(--glow), #000, transparent 100%);
+    mask-size: 240px 240px, 100% 100%;
+    mask-composite: intersect;
+  }
+
+  :global(.dark) .job {
+    background-image: radial-gradient(
+      var(--glow),
+      color-mix(in srgb, var(--tint) 24%, transparent),
+      transparent 100%
+    );
+  }
+  :global(.dark) .job::before {
+    background: var(--grain) 0 0 / 240px 240px;
+    mix-blend-mode: overlay;
+    opacity: var(--grain-opacity);
+    -webkit-mask-image: radial-gradient(var(--glow), #000, transparent 100%);
+    -webkit-mask-composite: source-over;
+    mask-image: radial-gradient(var(--glow), #000, transparent 100%);
+    mask-size: 100% 100%;
+    mask-composite: add;
   }
 </style>

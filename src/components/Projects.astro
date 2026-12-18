@@ -1,9 +1,8 @@
 ---
+import ProjectTile from "./ProjectTile.astro";
 import FirebaseIcon from "./icons/FirebaseIcon.astro";
-import GithubIcon from "./icons/GithubIcon.astro";
 import JSIcon from "./icons/JSIcon.astro";
 import JavaIcon from "./icons/JavaIcon.astro";
-import LinkIcon from "./icons/LinkIcon.astro";
 import MaterialUiIcon from "./icons/MaterialUiIcon.astro";
 import MySQLIcon from "./icons/MySQLIcon.astro";
 import ReactIcon from "./icons/ReactIcon.astro";
@@ -31,7 +30,17 @@ const TAGS = {
   ANGULAR: { name: "Angular", icon: AngularIcon },
 };
 
+// colors: tres tintas sacadas de la interfaz de cada proyecto, para el fondo con grano
 const PROJECTS = [
+  {
+    title: "Plataforma de cumplimiento normativo",
+    description:
+      "Plataforma multicliente para gestionar la aplicabilidad de normativas y el cumplimiento de sus requisitos legales. Utiliza una librería de componentes propia basada en el sistema de diseño de GOV.UK.",
+    image: "/cumplimiento.png",
+    colors: ["#26344d", "#6f8fb0", "#d9b56a"],
+    tags: [TAGS.ANGULAR, TAGS.TS, TAGS.TAILWIND],
+    status: "privado",
+  },
   {
     title: "Fdo.",
     description:
@@ -39,21 +48,15 @@ const PROJECTS = [
     github: "https://github.com/alexisabels/firmas",
     link: "https://firmas.alexisabel.com/",
     image: "/firmado.png",
+    colors: ["#1f5f5a", "#7fb3a6", "#e9d9b0"],
     tags: [TAGS.ASTRO, TAGS.REACT, TAGS.TS],
-  },
-  {
-    title: "Plataforma de cumplimiento normativo",
-    description:
-      "Plataforma multicliente para gestionar la aplicabilidad de normativas y el cumplimiento de sus requisitos legales. Utiliza una librería de componentes propia basada en el sistema de diseño de GOV.UK.",
-    image: "/cumplimiento.png",
-    tags: [TAGS.ANGULAR, TAGS.TS, TAGS.TAILWIND],
-    status: "privado",
   },
   {
     title: "Excertia",
     description:
       "Plataforma SaaS para registro y búsqueda de empresas con sistemas de gestión certificados. Stack: Next.js 15, Supabase, Stripe, Resend.",
     image: "/excertia.png",
+    colors: ["#8f1f1f", "#d9694a", "#efc9a0"],
     tags: [TAGS.NEXT],
     status: "en desarrollo",
   },
@@ -64,6 +67,7 @@ const PROJECTS = [
     github: "https://github.com/alexisabels/info-carburantes",
     link: "https://carburantes.alexisabel.com/",
     image: "/gasolineras.png",
+    colors: ["#3f9a63", "#f0cf6a", "#9cc7d9"],
     tags: [TAGS.REACT, TAGS.JS],
   },
   {
@@ -72,6 +76,7 @@ const PROJECTS = [
       "API REST para gestionar procesos de calidad en pequeñas empresas. Cubre auditorías, observaciones, planes de acción y seguimiento de medidas correctivas.",
     github: "https://github.com/alexisabels/audsys",
     image: "/audsys.jpg",
+    colors: ["#4d86b8", "#a9cde0", "#dfe6c8"],
     tags: [TAGS.JAVA, TAGS.MYSQL, TAGS.SPRING],
   },
   {
@@ -81,6 +86,7 @@ const PROJECTS = [
     github: "https://github.com/alexisabels/waving",
     link: "https://wavingsocial.web.app/",
     image: "/waving.png",
+    colors: ["#223f47", "#4f8a8c", "#d9c69a"],
     tags: [TAGS.REACT, TAGS.FIRE, TAGS.MUI],
   },
   {
@@ -89,6 +95,7 @@ const PROJECTS = [
       "Sistema de gestión empresarial con JSP, JPA y JDBC. Administra inventarios, clientes, usuarios y ventas sobre MySQL.",
     github: "https://github.com/alexisabels/InvoicePro",
     image: "/invoice.png",
+    colors: ["#3c6b1c", "#a6bf5a", "#e8dfb0"],
     tags: [TAGS.JAVA, TAGS.MYSQL],
   },
   {
@@ -98,6 +105,7 @@ const PROJECTS = [
     github: "https://github.com/alexisabels/cinekino",
     link: "https://cinekino.alexisabel.com/",
     image: "/cinekino.png",
+    colors: ["#10161d", "#a33b2c", "#3a5566"],
     tags: [TAGS.REACT, TAGS.FIRE, TAGS.TAILWIND],
   },
   {
@@ -107,6 +115,7 @@ const PROJECTS = [
     github: "https://github.com/alexisabels/rijksgalerij",
     link: "https://rijksmuseum.alexisabel.com/",
     image: "/rijksgalerij.png",
+    colors: ["#b98a3e", "#5f7f8c", "#e8d3a0"],
     tags: [TAGS.REACT, TAGS.MUI],
   },
   {
@@ -115,6 +124,7 @@ const PROJECTS = [
       "Consulta resultados de La Liga y apuestas ficticias. JSP, JPA, JSTL, Ajax y Oracle DB.",
     github: "https://github.com/alexisabels/LALIGA",
     image: "/laliga.png",
+    colors: ["#d93a3f", "#f08a5a", "#f3d9b5"],
     tags: [TAGS.JAVA, TAGS.SQL],
   },
   {
@@ -123,6 +133,7 @@ const PROJECTS = [
       "Gestión de biblioteca con JSP y acceso a Oracle vía JDBC. Incluye sistema de penalización por retrasos.",
     github: "https://github.com/alexisabels/biblioteca-jsp",
     image: "/biblioteca.png",
+    colors: ["#5a3520", "#c77a3a", "#ecc98a"],
     tags: [TAGS.JAVA, TAGS.SQL],
   },
   {
@@ -131,6 +142,7 @@ const PROJECTS = [
       "SPA sobre la API de TheCocktailDB. Recetas, ingredientes y búsqueda por nombre o ingrediente.",
     github: "https://github.com/alexisabels/thecocktaildb",
     image: "/cocktail.png",
+    colors: ["#3c0818", "#d9432f", "#f2a93c"],
     link: "https://cocktail.alexisabel.com/",
     tags: [TAGS.REACT],
   },
@@ -138,6 +150,10 @@ const PROJECTS = [
 
 const initial = PROJECTS.slice(0, 4);
 const rest = PROJECTS.slice(4);
+
+// Columnas (de 12) que ocupa cada tesela en escritorio
+const INITIAL_SPANS = [7, 5, 5, 7];
+const REST_SPANS = [4, 4, 4, 4, 4, 4, 6, 6];
 ---
 
 <div class="relative" id="projects-section">
@@ -175,157 +191,18 @@ const rest = PROJECTS.slice(4);
     </div>
   </dialog>
 
-  <!-- Project list -->
-  <ol id="projects-list" class="flex flex-col border-t border-hairline">
+  <ol id="projects-list" class="bento">
     {
-      initial.map((project) => (
-        <li
-          class="project-row group grid grid-cols-12 gap-4 md:gap-8 py-6 md:py-8 border-b border-hairline transition-colors duration-200 hover:bg-paper-raised/50"
-          data-image={project.image}
-        >
-          <button
-            type="button"
-            aria-label={`Ampliar imagen de ${project.title}`}
-            data-image={project.image}
-            data-cursor-label="Ver"
-            class="open-image col-span-12 md:col-span-5 block cursor-zoom-in"
-          >
-            <img
-              src={project.image}
-              alt={project.title}
-              loading="lazy"
-              class="w-full aspect-[16/10] object-cover object-top border border-hairline transition-opacity hover:opacity-90"
-            />
-          </button>
-
-          <div class="col-span-12 md:col-span-7 flex flex-col gap-4 md:gap-5">
-            <div class="flex flex-wrap items-baseline gap-3">
-              <h3 class="font-display font-semibold text-ink tracking-tight2 leading-[1] text-[clamp(1.5rem,3.5vw,2.5rem)] group-hover:text-accent transition-colors">
-                {project.title}
-              </h3>
-              {project.status && (
-                <span class="text-ink-muted text-sm md:text-base">
-                  ({project.status})
-                </span>
-              )}
-            </div>
-
-            <p class="text-ink-muted text-sm md:text-base leading-[1.55] max-w-2xl">
-              {project.description}
-            </p>
-
-            <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-              {project.tags.map((tag) => (
-                <span class="inline-flex items-center gap-1.5 text-ink-muted text-xs md:text-sm">
-                  <tag.icon class="size-3.5" />
-                  <span>{tag.name}</span>
-                </span>
-              ))}
-            </div>
-
-            <div class="flex items-center gap-5 md:mt-auto pt-1">
-              {project.github && (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Código"
-                  class="text-ink-muted hover:text-accent transition-colors"
-                >
-                  <GithubIcon class="size-5" />
-                </a>
-              )}
-              {project.link && (
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Visitar"
-                  class="text-ink-muted hover:text-accent transition-colors"
-                >
-                  <LinkIcon class="size-5" />
-                </a>
-              )}
-            </div>
-          </div>
-        </li>
+      initial.map((project, i) => (
+        <ProjectTile {...project} span={INITIAL_SPANS[i]} index={i} large />
       ))
     }
   </ol>
 
-  <ol id="more-projects" class="hidden flex-col border-b border-hairline">
+  <ol id="more-projects" class="bento mt-[var(--tile-gap)]" hidden>
     {
-      rest.map((project) => (
-        <li
-          class="project-row group grid grid-cols-12 gap-4 md:gap-8 py-6 md:py-8 border-b border-hairline last:border-b-0 transition-colors duration-200 hover:bg-paper-raised/50"
-          data-image={project.image}
-        >
-          <button
-            type="button"
-            aria-label={`Ampliar imagen de ${project.title}`}
-            data-image={project.image}
-            data-cursor-label="Ver"
-            class="open-image col-span-12 md:col-span-5 block cursor-zoom-in"
-          >
-            <img
-              src={project.image}
-              alt={project.title}
-              loading="lazy"
-              class="w-full aspect-[16/10] object-cover object-top border border-hairline transition-opacity hover:opacity-90"
-            />
-          </button>
-
-          <div class="col-span-12 md:col-span-7 flex flex-col gap-4 md:gap-5">
-            <div class="flex flex-wrap items-baseline gap-3">
-              <h3 class="font-display font-semibold text-ink tracking-tight2 leading-[1] text-[clamp(1.5rem,3.5vw,2.5rem)] group-hover:text-accent transition-colors">
-                {project.title}
-              </h3>
-              {project.status && (
-                <span class="text-ink-muted text-sm md:text-base">
-                  ({project.status})
-                </span>
-              )}
-            </div>
-
-            <p class="text-ink-muted text-sm md:text-base leading-[1.55] max-w-2xl">
-              {project.description}
-            </p>
-
-            <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-              {project.tags.map((tag) => (
-                <span class="inline-flex items-center gap-1.5 text-ink-muted text-xs md:text-sm">
-                  <tag.icon class="size-3.5" />
-                  <span>{tag.name}</span>
-                </span>
-              ))}
-            </div>
-
-            <div class="flex items-center gap-5 md:mt-auto pt-1">
-              {project.github && (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Código"
-                  class="text-ink-muted hover:text-accent transition-colors"
-                >
-                  <GithubIcon class="size-5" />
-                </a>
-              )}
-              {project.link && (
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Visitar"
-                  class="text-ink-muted hover:text-accent transition-colors"
-                >
-                  <LinkIcon class="size-5" />
-                </a>
-              )}
-            </div>
-          </div>
-        </li>
+      rest.map((project, i) => (
+        <ProjectTile {...project} span={REST_SPANS[i]} index={i} />
       ))
     }
   </ol>
@@ -395,9 +272,8 @@ const rest = PROJECTS.slice(4);
     const arrow = document.getElementById("view-more-arrow");
     if (btn && more && label && arrow) {
       btn.addEventListener("click", () => {
-        const isHidden = more.classList.contains("hidden");
-        more.classList.toggle("hidden", !isHidden);
-        more.classList.toggle("flex", isHidden);
+        const isHidden = more.hidden;
+        more.hidden = !isHidden;
 
         if (isHidden) {
           bindOpen(more);

@@ -1,14 +1,22 @@
 ---
+import Toledo from "./Toledo.astro";
 ---
 
-<div class="grid grid-cols-12 gap-6 md:gap-10">
-  <div class="col-span-12 md:col-span-9">
+<div class="bento">
+  <div
+    class="tile field grain col-span-12 md:col-span-7 flex flex-col justify-end p-7 lg:p-10 min-h-[22rem] lg:min-h-[27rem]"
+    style="--c1:#0b4a32;--c2:#1c7a50;--c3:#d8b552;--p2:60% 0%;--p3:100% 0%"
+  >
     <p
-      class="text-[clamp(1.3rem,2vw,1.7rem)] leading-[1.45] text-ink tracking-tight max-w-3xl"
+      class="text-[clamp(1.45rem,2.5vw,2.1rem)] leading-[1.28] tracking-tight font-medium text-[#f7f5f0] max-w-[24em]"
     >
       Desarrollo aplicaciones y servicios, cuidando que sean fáciles de usar y
-      mantener, <span class="text-accent">integrando herramientas de inteligencia artificial</span>
+      mantener, <span class="text-[#f3d98b]"
+        >integrando herramientas de inteligencia artificial</span
+      >
       en el proceso de desarrollo.
     </p>
   </div>
+
+  <Toledo />
 </div>

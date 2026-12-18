@@ -1,6 +1,7 @@
 ---
 import SpeedInsights from "@vercel/speed-insights/astro";
 import Cursor from "../components/Cursor.astro";
+import "../styles/bento.css";
 interface Props {
   title: string;
   description?: string;
@@ -117,9 +118,9 @@ const ogImage = new URL(image, Astro.site).toString();
 <style is:global>
   :root {
     --ink: 14 14 14;
-    --ink-muted: 110 110 110;
-    --paper: 247 245 240;
-    --paper-raised: 240 237 230;
+    --ink-muted: 96 95 92;
+    --paper: 242 239 231;
+    --paper-raised: 255 254 251;
     --accent: 15 120 80;
     --cursor-stroke: 14 14 14;
   }

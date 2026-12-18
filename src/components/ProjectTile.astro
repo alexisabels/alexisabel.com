@@ -1,0 +1,171 @@
+---
+import GithubIcon from "./icons/GithubIcon.astro";
+import LinkIcon from "./icons/LinkIcon.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  image: string;
+  colors: string[];
+  tags: Array<{ name: string; icon: (_props: Record<string, any>) => any }>;
+  github?: string;
+  link?: string;
+  status?: string;
+  span: number;
+  index: number;
+  large?: boolean;
+}
+
+const {
+  title,
+  description,
+  image,
+  colors,
+  tags,
+  github,
+  link,
+  status,
+  span,
+  index,
+  large = false,
+} = Astro.props;
+
+const [c1, c2, c3] = colors;
+// La luz entra por un lado distinto en cada tesela
+const LIGHT = [
+  ["70% 110%", "100% 100%"],
+  ["10% 100%", "0% 0%"],
+  ["100% 20%", "100% 100%"],
+  ["20% 0%", "0% 100%"],
+];
+const [p2, p3] = LIGHT[index % LIGHT.length];
+---
+
+<li
+  class="project-tile tile group flex flex-col"
+  style={`--span:${span};--c1:${c1};--c2:${c2};--c3:${c3};--p2:${p2};--p3:${p3}`}
+>
+  <button
+    type="button"
+    aria-label={`Ampliar imagen de ${title}`}
+    data-image={image}
+    data-cursor-label="Ver"
+    class:list={[
+      "open-image mat field grain block w-full overflow-hidden cursor-zoom-in",
+      large ? "mat--large h-60 md:h-[25rem]" : "h-52 md:h-60",
+      index % 2 === 0 && "mat--right",
+    ]}
+  >
+    <img src={image} alt={title} loading="lazy" class="shot" />
+  </button>
+
+  <div
+    class:list={[
+      "flex flex-col flex-1 gap-4 p-6 border-t border-hairline",
+      large && "md:p-8",
+    ]}
+  >
+    <h3
+      class:list={[
+        "font-display font-semibold text-ink tracking-tight2 leading-[1.02] group-hover:text-accent transition-colors",
+        large
+          ? "text-[clamp(1.6rem,3vw,2.25rem)]"
+          : "text-2xl",
+      ]}
+    >
+      {title}
+      {
+        status && (
+          <span class="text-ink-muted text-sm md:text-base font-normal tracking-normal">
+            ({status})
+          </span>
+        )
+      }
+    </h3>
+
+    <p class="text-ink-muted text-sm md:text-base leading-[1.55]">
+      {description}
+    </p>
+
+    <div class="mt-auto pt-2 flex items-end justify-between gap-5">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+        {
+          tags.map((tag) => (
+            <span class="inline-flex items-center gap-1.5 text-ink-muted text-xs md:text-sm">
+              <tag.icon class="size-3.5" />
+              <span>{tag.name}</span>
+            </span>
+          ))
+        }
+      </div>
+      <div class="flex items-center gap-5 shrink-0">
+        {
+          github && (
+            <a
+              href={github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Código"
+              class="text-ink-muted hover:text-accent transition-colors"
+            >
+              <GithubIcon class="size-5" />
+            </a>
+          )
+        }
+        {
+          link && (
+            <a
+              href={link}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Visitar"
+              class="text-ink-muted hover:text-accent transition-colors"
+            >
+              <LinkIcon class="size-5" />
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</li>
+
+<style>
+  .project-tile {
+    grid-column: span 12;
+  }
+  @media (min-width: 640px) {
+    .project-tile {
+      grid-column: span 6;
+    }
+  }
+  @media (min-width: 1024px) {
+    .project-tile {
+      grid-column: span var(--span);
+    }
+  }
+
+  /* la captura se sale por abajo (y a veces por la derecha) y deja ver el grano */
+  .mat {
+    --inset: 1.75rem;
+  }
+  .mat > .shot {
+    position: absolute;
+    top: var(--inset);
+    left: var(--inset);
+    width: calc(100% - var(--inset) * 2);
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+    border-radius: 0.75rem 0.75rem 0 0;
+  }
+  .mat--right > .shot {
+    width: 100%;
+    border-radius: 0.75rem 0 0 0;
+  }
+  @media (min-width: 1024px) {
+    .mat--large {
+      --inset: 3.5rem;
+    }
+  }
+</style>
