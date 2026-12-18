@@ -47,6 +47,9 @@ export default defineConfig({
   ],
   site: "https://alexisabel.com",
   output: "hybrid",
+  // Todo el CSS va dentro del HTML: en Vercel una de las hojas enlazadas
+  // no llegaba a publicarse y la portada salía sin estilos.
+  build: { inlineStylesheets: "always" },
   adapter: vercel({
     webAnalytics: { enabled: true },
   }),
