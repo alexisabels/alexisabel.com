@@ -3,18 +3,17 @@
 ---
 
 <div
-  class="toledo tile grain col-span-12 md:col-span-5 aspect-[520/430] md:aspect-auto md:min-h-[24rem] lg:min-h-[27rem]"
+  class="toledo tile grain order-2 md:order-4 lg:order-3 col-span-6 md:col-span-12 lg:col-span-4 aspect-square sm:aspect-[3/2] md:aspect-[2/1] lg:aspect-auto"
 >
   <img src="/toledo.svg" alt="" class="plan" />
   <a
     href="https://www.google.com/maps/place/Toledo"
     target="_blank"
     rel="noopener noreferrer"
-    data-cursor-label="Mapa"
     class="place group"
   >
     <span
-      class="rounded-full bg-paper px-4 py-2 text-ink text-base font-medium group-hover:text-accent transition-colors"
+      class="rounded-full whitespace-nowrap bg-paper px-3 py-1.5 md:px-4 md:py-2 text-ink text-sm md:text-base font-medium group-hover:bg-ink group-hover:text-paper"
     >
       Toledo, España
     </span>
@@ -31,6 +30,7 @@
 
 <style>
   .toledo {
+    --edge: 0.75rem;
     background-color: #cf5330;
   }
   .plan {
@@ -51,17 +51,22 @@
     z-index: 2;
     display: flex;
     align-items: flex-end;
-    padding: 1.25rem;
+    padding: var(--edge);
   }
   .credit {
     position: absolute;
-    right: 1.25rem;
-    top: 1.25rem;
+    right: var(--edge);
+    top: var(--edge);
     z-index: 3;
     padding: 0.15rem 0.5rem;
     border-radius: 999px;
     background: rgb(var(--paper));
     color: rgb(var(--ink));
     font-size: 0.6875rem;
+  }
+  @media (min-width: 768px) {
+    .toledo {
+      --edge: 1.25rem;
+    }
   }
 </style>

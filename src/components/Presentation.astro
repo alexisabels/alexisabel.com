@@ -1,6 +1,6 @@
 ---
 import Links from "./Links.astro";
-import TypedText from "./TypedText.astro";
+import Toledo from "./Toledo.astro";
 
 interface Props {
   name: string;
@@ -13,47 +13,27 @@ const [first, ...rest] = name.split(" ");
 const surname = rest.join(" ");
 ---
 
-<section
-  class="pt-12 md:pt-20 pb-12 md:pb-20 grid grid-cols-12 gap-6 md:gap-10"
->
+<section class="bento pt-4 md:pt-20 pb-14 md:pb-28">
   <div
-    class="md:hidden col-span-12 memoji slide-up size-32"
-    role="img"
-    aria-label={name}
+    class="name-tile tile field grain col-span-12 md:col-span-8 lg:col-span-9 flex flex-col justify-between gap-14 md:gap-16 lg:gap-10 p-5 md:p-8 lg:p-10 md:min-h-[21rem] lg:min-h-[25rem]"
+    style="--c1:#0b4a32;--c2:#1c7a50;--c3:#d8b552;--p2:60% 0%;--p3:100% 0%"
   >
-    <div class="memoji__inner" data-memoji-inner>
-      <img
-        src={imageUrl}
-        alt=""
-        class="memoji__face memoji__front size-full object-contain select-none"
-        data-memoji-front
-        draggable="false"
-      />
-      <img
-        src="/yoconportatil.png"
-        alt=""
-        aria-hidden="true"
-        class="memoji__face memoji__back size-full object-contain select-none"
-        data-memoji-back
-        draggable="false"
-      />
-    </div>
-  </div>
-
-  <div class="col-span-12 md:col-span-9 flex flex-col">
+    <p class="text-[#f7f5f0] text-lg md:text-xl font-medium">
+      AI Software Engineer
+    </p>
     <h1
-      class="slide-up font-display font-semibold text-ink tracking-tight2 leading-[0.86] text-[clamp(3.75rem,15vw,11.5rem)]"
+      class="name font-display font-semibold text-[#f7f5f0] tracking-tight2 leading-[0.86]"
     >
       <span class="block">{first}</span>
       <span class="block">{surname}</span>
     </h1>
   </div>
 
-  <aside
-    class="col-span-12 md:col-span-3 flex flex-col gap-5 md:pt-3 md:border-l md:border-hairline md:pl-6"
+  <div
+    class="memoji-tile tile field grain order-1 col-span-6 md:col-span-4 lg:col-span-3 flex items-center justify-center p-3"
   >
     <div
-      class="memoji slide-up delay-1 size-60 hidden md:block"
+      class="memoji w-full max-w-32 md:max-w-40 lg:max-w-52 aspect-square"
       role="img"
       aria-label={name}
     >
@@ -66,7 +46,7 @@ const surname = rest.join(" ");
           draggable="false"
         />
         <img
-          src="/yoconportatil.png"
+          src="/yoconportatil.webp"
           alt=""
           aria-hidden="true"
           class="memoji__face memoji__back size-full object-contain select-none"
@@ -75,21 +55,47 @@ const surname = rest.join(" ");
         />
       </div>
     </div>
+  </div>
 
-    <p class="slide-up delay-2 text-ink text-base md:text-lg min-h-[2lh]">
-      <span
-        class="inline-block size-1.5 rounded-full bg-accent align-middle mr-2"
-      ></span>
-      <TypedText />
+  <div class="order-4 md:order-2 lg:order-4 col-span-12 md:col-span-5 lg:col-span-3">
+    <Links {links} />
+  </div>
+
+  <div
+    class="tile order-3 lg:order-2 col-span-12 md:col-span-7 lg:col-span-5 flex flex-col justify-end p-5 md:p-8 lg:min-h-[19rem]"
+  >
+    <p
+      class="[text-wrap:pretty] text-[clamp(1.25rem,1.9vw,1.7rem)] leading-[1.3] tracking-tight font-medium text-ink"
+    >
+      Desarrollo aplicaciones y servicios, cuidando que sean fáciles de usar y
+      mantener, integrando herramientas de inteligencia artificial en el
+      proceso de desarrollo.
     </p>
+  </div>
 
-    <div class="slide-up delay-3 mt-2">
-      <Links {links} />
-    </div>
-  </aside>
+  <Toledo />
 </section>
 
 <style>
+  /* el nombre crece con su tesela, no con la ventana */
+  .name-tile {
+    container-type: inline-size;
+  }
+  .name {
+    font-size: min(25cqi, 11.5rem);
+  }
+  .memoji-tile {
+    --c1: #8fbcd6;
+    --c2: #c4dce3;
+    --c3: #efd9a4;
+    --p2: 0% 0%;
+    --p3: 100% 100%;
+  }
+  :global(.dark) .memoji-tile {
+    --c1: #4f819f;
+    --c2: #86b0c2;
+    --c3: #d3b878;
+  }
   .memoji {
     cursor: pointer;
     clip-path: circle(50%);

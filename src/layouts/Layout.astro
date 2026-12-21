@@ -6,16 +6,19 @@ interface Props {
   title: string;
   description?: string;
   image?: string;
+  noindex?: boolean;
 }
 
 const {
   title,
   description = "Desarrollo aplicaciones y servicios, cuidando que sean fáciles de usar y mantener, integrando herramientas de inteligencia artificial en el proceso de desarrollo.",
-  image = "/nueva.png",
+  image = "/og.jpg",
+  noindex = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
 const ogImage = new URL(image, Astro.site).toString();
+const portrait = new URL("/nueva.png", Astro.site).toString();
 ---
 
 <!doctype html>
@@ -28,7 +31,12 @@ const ogImage = new URL(image, Astro.site).toString();
       content="Alejandro Isabel, AI Software Engineer, ingeniero de software IA, desarrollador software, Toledo, Java, Spring, Spring Boot, React, Angular, TypeScript, agentes IA, LLM, Claude Code"
     />
     <meta name="author" content="Alejandro Isabel" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta
+      name="robots"
+      content={noindex
+        ? "noindex, nofollow"
+        : "index, follow, max-image-preview:large, max-snippet:-1"}
+    />
     <link rel="canonical" href={canonicalURL} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
@@ -50,6 +58,14 @@ const ogImage = new URL(image, Astro.site).toString();
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    {
+      image === "/og.jpg" && (
+        <>
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+        </>
+      )
+    }
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -63,8 +79,8 @@ const ogImage = new URL(image, Astro.site).toString();
         "@type": "Person",
         name: "Alejandro Isabel",
         alternateName: "Alex Isabel",
-        url: "https://alexisabel.com",
-        image: ogImage,
+        url: "https://www.alexisabel.com",
+        image: portrait,
         jobTitle: "AI Software Engineer",
         description,
         address: {
@@ -98,7 +114,7 @@ const ogImage = new URL(image, Astro.site).toString();
         "@context": "https://schema.org",
         "@type": "WebSite",
         name: "Alejandro Isabel",
-        url: "https://alexisabel.com",
+        url: "https://www.alexisabel.com",
         inLanguage: "es-ES",
         author: {
           "@type": "Person",
@@ -122,7 +138,6 @@ const ogImage = new URL(image, Astro.site).toString();
     --paper: 242 239 231;
     --paper-raised: 255 254 251;
     --accent: 15 120 80;
-    --cursor-stroke: 14 14 14;
   }
   .dark {
     --ink: 237 234 227;
@@ -130,7 +145,6 @@ const ogImage = new URL(image, Astro.site).toString();
     --paper: 16 14 11;
     --paper-raised: 24 21 17;
     --accent: 120 180 150;
-    --cursor-stroke: 16 14 11;
   }
 
   html {
@@ -159,7 +173,8 @@ const ogImage = new URL(image, Astro.site).toString();
     font-size: 17px;
     line-height: 1.5;
     min-height: 100vh;
-    padding: 0 1.25rem;
+    padding: 0 1rem;
+    -webkit-tap-highlight-color: transparent;
     overflow-x: hidden;
   }
 
@@ -198,53 +213,5 @@ const ogImage = new URL(image, Astro.site).toString();
   html.dark body::before {
     opacity: 0.24;
   }
-
-  /* one orchestrated load */
-  @keyframes slide-up {
-    from {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  .slide-up {
-    animation: slide-up 700ms cubic-bezier(0.2, 0.7, 0.1, 1) both;
-  }
-  .delay-1 { animation-delay: 100ms; }
-  .delay-2 { animation-delay: 200ms; }
-  .delay-3 { animation-delay: 300ms; }
-  .delay-4 { animation-delay: 400ms; }
-
-  /* in-view fade for sections */
-  .in-view {
-    opacity: 0;
-    transform: translateY(20px);
-    transition:
-      opacity 600ms cubic-bezier(0.2, 0.7, 0.1, 1),
-      transform 600ms cubic-bezier(0.2, 0.7, 0.1, 1);
-  }
-  .in-view.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
 </style>
 
-<script is:inline>
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          io.unobserve(entry.target);
-        }
-      });
-    },
-    { rootMargin: "0px 0px -80px 0px", threshold: 0.05 }
-  );
-  document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll(".in-view").forEach((el) => io.observe(el));
-  });
-</script>

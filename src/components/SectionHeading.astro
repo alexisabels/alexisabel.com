@@ -5,13 +5,9 @@ interface Props {
 const { title } = Astro.props;
 ---
 
-<div class="flex items-center gap-3 md:gap-4 mb-10 md:mb-14">
-  <span
-    class="inline-block size-3 md:size-3.5 bg-accent shrink-0 translate-y-[0.55em] md:translate-y-[0.75em]"
-    aria-hidden="true"></span>
-  <h2
-    class="font-display text-ink font-semibold tracking-tight2 leading-[0.95] text-[clamp(2.25rem,5.5vw,4.25rem)]"
-  >
-    {title}
-  </h2>
-</div>
+<!-- Pegado a su bloque: el aire va por encima, no por debajo -->
+<h2
+  class="mb-4 md:mb-6 font-display text-ink font-semibold tracking-tight2 leading-none text-[clamp(2.25rem,4.5vw,3.5rem)]"
+>
+  {title}
+</h2>

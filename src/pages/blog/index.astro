@@ -22,13 +22,10 @@ const allTags: string[] = Array.from(
 
 <BlogLayout
   title="Blog · Alejandro Isabel"
-  description="Notas sobre desarrollo de software, agentes IA y herramientas que me hacen mejor ingeniero."
+  description="Notas sobre desarrollo de software, agentes de IA y herramientas."
 >
   <header class="mb-16 md:mb-24">
     <div class="flex items-center gap-3 md:gap-4 mb-6">
-      <span
-        class="inline-block size-3 md:size-3.5 bg-accent shrink-0 translate-y-[0.55em] md:translate-y-[0.75em]"
-        aria-hidden="true"></span>
       <h1
         class="font-display text-ink font-bold tracking-tight2 leading-[0.95] text-[clamp(2.5rem,7vw,5.5rem)]"
       >
@@ -36,8 +33,7 @@ const allTags: string[] = Array.from(
       </h1>
     </div>
     <p class="text-lg md:text-xl text-ink-muted leading-relaxed max-w-2xl">
-      Notas sobre desarrollo de software, agentes de IA y herramientas que me
-      hacen mejor ingeniero.
+      Notas sobre desarrollo de software, agentes de IA y herramientas.
     </p>
     {
       allTags.length > 0 && (
@@ -45,7 +41,7 @@ const allTags: string[] = Array.from(
           {allTags.map((t) => (
             <a
               href={`/blog/tags/${encodeURIComponent(t)}`}
-              class="inline-flex items-center px-2.5 py-1 text-xs font-mono uppercase tracking-label border border-hairline text-ink-muted hover:text-ink hover:border-ink/40 transition-colors"
+              class="inline-flex items-center px-2.5 py-1 text-sm font-medium border border-hairline text-ink-muted hover:text-ink hover:border-ink/40 transition-colors"
             >
               {t}
             </a>
@@ -58,7 +54,7 @@ const allTags: string[] = Array.from(
   {
     posts.length === 0 ? (
       <div class="border border-hairline p-8 md:p-12 text-center text-ink-muted">
-        <p class="font-mono text-sm uppercase tracking-label mb-2">
+        <p class="text-sm font-medium mb-2">
           Aún no hay posts
         </p>
         <p>Pronto habrá algo aquí.</p>

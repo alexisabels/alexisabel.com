@@ -13,7 +13,9 @@ interface Props {
   status?: string;
   span: number;
   index: number;
-  large?: boolean;
+  size: "large" | "medium" | "small";
+  // la captura se ve entera, sin salirse por la derecha
+  whole?: boolean;
 }
 
 const {
@@ -27,9 +29,11 @@ const {
   status,
   span,
   index,
-  large = false,
+  size,
+  whole = false,
 } = Astro.props;
 
+const large = size === "large";
 const [c1, c2, c3] = colors;
 // La luz entra por un lado distinto en cada tesela
 const LIGHT = [
@@ -42,18 +46,19 @@ const [p2, p3] = LIGHT[index % LIGHT.length];
 ---
 
 <li
-  class="project-tile tile group flex flex-col"
+  class="project-tile tile flex flex-col"
   style={`--span:${span};--c1:${c1};--c2:${c2};--c3:${c3};--p2:${p2};--p3:${p3}`}
 >
   <button
     type="button"
     aria-label={`Ampliar imagen de ${title}`}
     data-image={image}
-    data-cursor-label="Ver"
     class:list={[
       "open-image mat field grain block w-full overflow-hidden cursor-zoom-in",
-      large ? "mat--large h-60 md:h-[25rem]" : "h-52 md:h-60",
-      index % 2 === 0 && "mat--right",
+      large && "mat--large h-52 md:h-60 lg:h-[25rem]",
+      size === "medium" && "h-40 md:h-60 lg:h-[17rem]",
+      size === "small" && "h-40 md:h-60 lg:h-44",
+      whole ? "mat--whole" : large && index % 2 === 0 && "mat--right",
     ]}
   >
     <img src={image} alt={title} loading="lazy" class="shot" />
@@ -61,29 +66,22 @@ const [p2, p3] = LIGHT[index % LIGHT.length];
 
   <div
     class:list={[
-      "flex flex-col flex-1 gap-4 p-6 border-t border-hairline",
+      "flex flex-col flex-1 gap-3 md:gap-4 p-5 md:p-6 border-t border-hairline",
       large && "md:p-8",
     ]}
   >
     <h3
       class:list={[
-        "font-display font-semibold text-ink tracking-tight2 leading-[1.02] group-hover:text-accent transition-colors",
+        "font-display font-semibold text-ink tracking-tight2 leading-[1.02]",
         large
           ? "text-[clamp(1.6rem,3vw,2.25rem)]"
           : "text-2xl",
       ]}
     >
       {title}
-      {
-        status && (
-          <span class="text-ink-muted text-sm md:text-base font-normal tracking-normal">
-            ({status})
-          </span>
-        )
-      }
     </h3>
 
-    <p class="text-ink-muted text-sm md:text-base leading-[1.55]">
+    <p class="text-ink-muted text-[0.9375rem] md:text-base leading-[1.5] md:leading-[1.55]">
       {description}
     </p>
 
@@ -98,7 +96,8 @@ const [p2, p3] = LIGHT[index % LIGHT.length];
           ))
         }
       </div>
-      <div class="flex items-center gap-5 shrink-0">
+      <div class="flex items-center gap-1 md:gap-5 shrink-0">
+        {status && <span class="text-ink-muted text-xs md:text-sm">{status}</span>}
         {
           github && (
             <a
@@ -106,7 +105,7 @@ const [p2, p3] = LIGHT[index % LIGHT.length];
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Código"
-              class="text-ink-muted hover:text-accent transition-colors"
+              class="p-3 -my-3 last:-mr-3 md:p-0 md:m-0 md:last:mr-0 text-ink-muted hover:text-ink"
             >
               <GithubIcon class="size-5" />
             </a>
@@ -119,7 +118,7 @@ const [p2, p3] = LIGHT[index % LIGHT.length];
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visitar"
-              class="text-ink-muted hover:text-accent transition-colors"
+              class="p-3 -my-3 last:-mr-3 md:p-0 md:m-0 md:last:mr-0 text-ink-muted hover:text-ink"
             >
               <LinkIcon class="size-5" />
             </a>
@@ -138,16 +137,30 @@ const [p2, p3] = LIGHT[index % LIGHT.length];
     .project-tile {
       grid-column: span 6;
     }
+    /* si son impares, la primera ocupa toda la fila */
+    .project-tile:first-child:nth-last-child(odd) {
+      grid-column: span 12;
+    }
   }
   @media (min-width: 1024px) {
-    .project-tile {
+    .project-tile,
+    .project-tile:first-child:nth-last-child(odd) {
       grid-column: span var(--span);
     }
   }
 
+  /* la tesela recorta el foco del botón, así que lo dibuja ella por fuera */
+  .open-image:focus-visible {
+    outline: none;
+  }
+  .project-tile:has(.open-image:focus-visible) {
+    outline: 3px solid rgb(var(--ink));
+    outline-offset: 3px;
+  }
+
   /* la captura se sale por abajo (y a veces por la derecha) y deja ver el grano */
   .mat {
-    --inset: 1.75rem;
+    --inset: 1.25rem;
   }
   .mat > .shot {
     position: absolute;
@@ -163,9 +176,21 @@ const [p2, p3] = LIGHT[index % LIGHT.length];
     width: 100%;
     border-radius: 0.75rem 0 0 0;
   }
+  .mat--whole > .shot {
+    height: auto;
+    border-radius: 0.75rem;
+  }
+  @media (min-width: 768px) {
+    .mat {
+      --inset: 1.75rem;
+    }
+  }
   @media (min-width: 1024px) {
     .mat--large {
       --inset: 3.5rem;
+    }
+    .mat--large.mat--whole {
+      --inset: 2.75rem;
     }
   }
 </style>

@@ -36,29 +36,40 @@ const PROJECTS = [
     title: "Plataforma de cumplimiento normativo",
     description:
       "Plataforma multicliente para gestionar la aplicabilidad de normativas y el cumplimiento de sus requisitos legales. Utiliza una librería de componentes propia basada en el sistema de diseño de GOV.UK.",
-    image: "/cumplimiento.png",
+    image: "/cumplimiento.webp",
     colors: ["#26344d", "#6f8fb0", "#d9b56a"],
     tags: [TAGS.ANGULAR, TAGS.TS, TAGS.TAILWIND],
-    status: "privado",
+    status: "Privado",
   },
   {
     title: "Fdo.",
     description:
-      "Firma varios PDFs de una vez sin que los archivos salgan del navegador: no hay servidor al que subirlos. La firma se coloca anclada a un texto del documento (por ejemplo «Fdo.»), se aplica en lote a toda la lista y puede completarse con certificado digital a través de AutoFirma. Astro, React, TypeScript, pdf-lib y pdf.js.",
+      "Firma varios PDFs de una vez sin que los archivos salgan del navegador: no hay servidor al que subirlos. La firma se coloca anclada a un texto del documento (por ejemplo «Fdo.»), se aplica en lote a toda la lista y puede completarse con certificado digital a través de AutoFirma.",
     github: "https://github.com/alexisabels/firmas",
     link: "https://firmas.alexisabel.com/",
-    image: "/firmado.png",
+    image: "/firmado.webp",
     colors: ["#1f5f5a", "#7fb3a6", "#e9d9b0"],
     tags: [TAGS.ASTRO, TAGS.REACT, TAGS.TS],
   },
   {
     title: "Excertia",
     description:
-      "Plataforma SaaS para registro y búsqueda de empresas con sistemas de gestión certificados. Stack: Next.js 15, Supabase, Stripe, Resend.",
-    image: "/excertia.png",
+      "Plataforma SaaS para registro y búsqueda de empresas con sistemas de gestión certificados.",
+    image: "/excertia.webp",
     colors: ["#8f1f1f", "#d9694a", "#efc9a0"],
     tags: [TAGS.NEXT],
-    status: "en desarrollo",
+    status: "En desarrollo",
+  },
+  {
+    // captura hecha con datos inventados, no con los de la instalación real
+    title: "Solar",
+    description:
+      "Monitorización de una instalación fotovoltaica. Registra producción, autoconsumo y excedentes, predice la generación de los próximos días a partir de la radiación prevista y detecta averías en el inversor y los paneles.",
+    image: "/solar.webp",
+    whole: true,
+    colors: ["#5c3a08", "#d28e05", "#f3d58a"],
+    tags: [TAGS.TS],
+    status: "Privado",
   },
   {
     title: "Carburantes",
@@ -66,7 +77,7 @@ const PROJECTS = [
       "Encuentra la gasolinera más barata cerca y consulta sus precios y horarios al día, con datos oficiales del Gobierno. Incluye un mapa con todas las estaciones, un gráfico con la evolución del precio de cada una y la opción de guardar tus favoritas.",
     github: "https://github.com/alexisabels/info-carburantes",
     link: "https://carburantes.alexisabel.com/",
-    image: "/gasolineras.png",
+    image: "/gasolineras.webp",
     colors: ["#3f9a63", "#f0cf6a", "#9cc7d9"],
     tags: [TAGS.REACT, TAGS.JS],
   },
@@ -75,7 +86,7 @@ const PROJECTS = [
     description:
       "API REST para gestionar procesos de calidad en pequeñas empresas. Cubre auditorías, observaciones, planes de acción y seguimiento de medidas correctivas.",
     github: "https://github.com/alexisabels/audsys",
-    image: "/audsys.jpg",
+    image: "/audsys.webp",
     colors: ["#4d86b8", "#a9cde0", "#dfe6c8"],
     tags: [TAGS.JAVA, TAGS.MYSQL, TAGS.SPRING],
   },
@@ -85,7 +96,7 @@ const PROJECTS = [
       "Red social con React: publicaciones, timelines, comentarios, perfiles y sistema de seguimiento. Autenticación y base de datos en Firebase. Desarrollado como Trabajo de Fin de Grado.",
     github: "https://github.com/alexisabels/waving",
     link: "https://wavingsocial.web.app/",
-    image: "/waving.png",
+    image: "/waving.webp",
     colors: ["#223f47", "#4f8a8c", "#d9c69a"],
     tags: [TAGS.REACT, TAGS.FIRE, TAGS.MUI],
   },
@@ -94,19 +105,9 @@ const PROJECTS = [
     description:
       "Sistema de gestión empresarial con JSP, JPA y JDBC. Administra inventarios, clientes, usuarios y ventas sobre MySQL.",
     github: "https://github.com/alexisabels/InvoicePro",
-    image: "/invoice.png",
+    image: "/invoice.webp",
     colors: ["#3c6b1c", "#a6bf5a", "#e8dfb0"],
     tags: [TAGS.JAVA, TAGS.MYSQL],
-  },
-  {
-    title: "CineKino",
-    description:
-      "Seguimiento de películas vistas, reseñas y red de usuarios. React + Firebase para auth y base de datos.",
-    github: "https://github.com/alexisabels/cinekino",
-    link: "https://cinekino.alexisabel.com/",
-    image: "/cinekino.png",
-    colors: ["#10161d", "#a33b2c", "#3a5566"],
-    tags: [TAGS.REACT, TAGS.FIRE, TAGS.TAILWIND],
   },
   {
     title: "Rijksgalerij",
@@ -114,65 +115,46 @@ const PROJECTS = [
       "Explora y busca en la colección del Rijksmuseum de Ámsterdam a través de su API oficial.",
     github: "https://github.com/alexisabels/rijksgalerij",
     link: "https://rijksmuseum.alexisabel.com/",
-    image: "/rijksgalerij.png",
+    image: "/rijksgalerij.webp",
     colors: ["#b98a3e", "#5f7f8c", "#e8d3a0"],
     tags: [TAGS.REACT, TAGS.MUI],
   },
   {
-    title: "Porra LaLiga",
+    title: "CineKino",
     description:
-      "Consulta resultados de La Liga y apuestas ficticias. JSP, JPA, JSTL, Ajax y Oracle DB.",
-    github: "https://github.com/alexisabels/LALIGA",
-    image: "/laliga.png",
-    colors: ["#d93a3f", "#f08a5a", "#f3d9b5"],
-    tags: [TAGS.JAVA, TAGS.SQL],
-  },
-  {
-    title: "Biblioteca JSP",
-    description:
-      "Gestión de biblioteca con JSP y acceso a Oracle vía JDBC. Incluye sistema de penalización por retrasos.",
-    github: "https://github.com/alexisabels/biblioteca-jsp",
-    image: "/biblioteca.png",
-    colors: ["#5a3520", "#c77a3a", "#ecc98a"],
-    tags: [TAGS.JAVA, TAGS.SQL],
-  },
-  {
-    title: "The Cocktail DB",
-    description:
-      "SPA sobre la API de TheCocktailDB. Recetas, ingredientes y búsqueda por nombre o ingrediente.",
-    github: "https://github.com/alexisabels/thecocktaildb",
-    image: "/cocktail.png",
-    colors: ["#3c0818", "#d9432f", "#f2a93c"],
-    link: "https://cocktail.alexisabel.com/",
-    tags: [TAGS.REACT],
+      "Seguimiento de películas vistas, reseñas y red de usuarios. React + Firebase para auth y base de datos.",
+    github: "https://github.com/alexisabels/cinekino",
+    link: "https://cinekino.alexisabel.com/",
+    image: "/cinekino.webp",
+    colors: ["#10161d", "#a33b2c", "#3a5566"],
+    tags: [TAGS.REACT, TAGS.FIRE, TAGS.TAILWIND],
   },
 ];
 
 const initial = PROJECTS.slice(0, 4);
 const rest = PROJECTS.slice(4);
 
-// Columnas (de 12) que ocupa cada tesela en escritorio
-const INITIAL_SPANS = [7, 5, 5, 7];
-const REST_SPANS = [4, 4, 4, 4, 4, 4, 6, 6];
+// Tres niveles en escritorio: cuatro grandes, tres medianos y tres pequeños.
+// Los grandes ocupan estas columnas (de 12); los demás, cuatro cada uno.
+const INITIAL_SPANS = [7, 5, 6, 6];
 ---
 
 <div class="relative" id="projects-section">
-  <!-- lightbox dialog -->
-  <dialog
-    id="image-dialog"
-    class="bg-transparent p-0 max-w-[95vw] max-h-[95vh] backdrop:bg-ink/85 backdrop:backdrop-blur-sm m-auto"
-  >
-    <div class="relative">
-      <img
-        id="image-dialog-img"
-        alt=""
-        class="block max-w-[95vw] max-h-[95vh] object-contain border border-hairline bg-paper cursor-zoom-out"
-      />
+  <!-- vista rápida: la captura con el marco de su tesela, flotando sobre la página -->
+  <dialog id="image-dialog" class="lightbox">
+    <div class="lightbox__box">
+      <div id="image-dialog-field" class="lightbox__frame field grain">
+        <img
+          id="image-dialog-img"
+          alt=""
+          draggable="false"
+          class="lightbox__shot"
+        />
+      </div>
       <button
-        id="image-dialog-close"
         type="button"
         aria-label="Cerrar"
-        class="absolute top-3 right-3 size-9 flex items-center justify-center bg-paper/90 backdrop-blur-sm border border-hairline text-ink hover:text-accent transition-colors"
+        class="lightbox__close size-11 rounded-full flex items-center justify-center bg-[#fffefb] text-[#0e0e0e]"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -182,7 +164,8 @@ const REST_SPANS = [4, 4, 4, 4, 4, 4, 6, 6];
           stroke-width="2"
           stroke-linecap="round"
           stroke-linejoin="round"
-          class="size-4"
+          aria-hidden="true"
+          class="size-5"
         >
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -194,7 +177,7 @@ const REST_SPANS = [4, 4, 4, 4, 4, 4, 6, 6];
   <ol id="projects-list" class="bento">
     {
       initial.map((project, i) => (
-        <ProjectTile {...project} span={INITIAL_SPANS[i]} index={i} large />
+        <ProjectTile {...project} span={INITIAL_SPANS[i]} index={i} size="large" />
       ))
     }
   </ol>
@@ -202,7 +185,12 @@ const REST_SPANS = [4, 4, 4, 4, 4, 4, 6, 6];
   <ol id="more-projects" class="bento mt-[var(--tile-gap)]" hidden>
     {
       rest.map((project, i) => (
-        <ProjectTile {...project} span={REST_SPANS[i]} index={i} />
+        <ProjectTile
+          {...project}
+          span={4}
+          index={i}
+          size={i < 3 ? "medium" : "small"}
+        />
       ))
     }
   </ol>
@@ -210,16 +198,11 @@ const REST_SPANS = [4, 4, 4, 4, 4, 4, 6, 6];
   <div class="mt-8 flex items-center gap-4 flex-wrap">
     <button
       id="view-more-btn"
-      class="inline-flex items-center gap-3 text-ink hover:text-accent transition-colors text-base font-medium"
+      class="rounded-full bg-paper-raised px-6 py-3 text-ink hover:bg-ink hover:text-paper text-base font-medium"
       data-more-label="Ver más"
       data-less-label="Ver menos"
     >
       <span id="view-more-label">Ver más</span>
-      <span
-        id="view-more-arrow"
-        class="inline-block transition-transform duration-300"
-        aria-hidden="true">→</span
-      >
     </button>
     <span class="text-ink-muted text-sm">
       o todo en
@@ -227,7 +210,7 @@ const REST_SPANS = [4, 4, 4, 4, 4, 4, 6, 6];
         href="https://github.com/alexisabels"
         target="_blank"
         rel="noopener noreferrer"
-        class="text-ink hover:text-accent underline decoration-hairline underline-offset-4 hover:decoration-accent transition-colors"
+        class="text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink"
         >GitHub</a
       >
     </span>
@@ -236,54 +219,225 @@ const REST_SPANS = [4, 4, 4, 4, 4, 4, 6, 6];
 
 <script>
   document.addEventListener("DOMContentLoaded", () => {
-    // Lightbox
+    // Vista rápida
     const dialog = document.getElementById(
       "image-dialog"
     ) as HTMLDialogElement | null;
     const dialogImg = document.getElementById(
       "image-dialog-img"
     ) as HTMLImageElement | null;
-    const closeBtn = document.getElementById("image-dialog-close");
+    const dialogField = document.getElementById("image-dialog-field");
+    // última vez que se abrió o se cerró
+    let toggledAt = -Infinity;
 
-    const bindOpen = (root: Document | HTMLElement) => {
-      root.querySelectorAll<HTMLButtonElement>(".open-image").forEach((btn) => {
-        if (btn.dataset.bound === "1") return;
-        btn.dataset.bound = "1";
-        btn.addEventListener("click", () => {
-          const src = btn.dataset.image;
-          if (src && dialogImg && dialog) {
-            dialogImg.src = src;
-            dialog.showModal();
-          }
-        });
+    document.querySelectorAll<HTMLButtonElement>(".open-image").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const src = btn.dataset.image;
+        const tile = btn.closest<HTMLElement>(".project-tile");
+        const thumb = btn.querySelector("img");
+        if (!src || !tile || !thumb) return;
+        if (!dialog || !dialogImg || !dialogField) return;
+
+        // mismas tintas y misma luz que la tesela de la que sale
+        ["--c1", "--c2", "--c3", "--p2", "--p3"].forEach((name) =>
+          dialogField.style.setProperty(name, tile.style.getPropertyValue(name))
+        );
+        dialog.setAttribute("aria-label", thumb.alt);
+        dialogImg.alt = thumb.alt;
+        dialogImg.src = src;
+        dialog.showModal();
+        toggledAt = performance.now();
       });
-    };
-    bindOpen(document);
-
-    closeBtn?.addEventListener("click", () => dialog?.close());
-    dialogImg?.addEventListener("click", () => dialog?.close());
-    dialog?.addEventListener("click", (e) => {
-      if (e.target === dialog) dialog.close();
     });
+
+    if (dialog) {
+      const close = () => {
+        if (dialog.open) dialog.close();
+      };
+      dialog.addEventListener("close", () => {
+        toggledAt = performance.now();
+      });
+
+      // el diálogo ocupa toda la ventana: pulsar en cualquier sitio cierra
+      dialog.addEventListener("click", close);
+
+      // el segundo clic de un doble clic no deshace el primero ni llega a la página
+      document.addEventListener(
+        "click",
+        (e) => {
+          if (e.detail > 0 && performance.now() - toggledAt < 250) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        },
+        true
+      );
+
+      // la rueda cierra y la página sigue su scroll. No cuentan el zoom (ctrl)
+      // ni la inercia de un gesto que empezó antes de abrir
+      let lastWheel = -Infinity;
+      document.addEventListener(
+        "wheel",
+        (e) => {
+          const sameGesture = e.timeStamp - lastWheel < 200;
+          lastWheel = e.timeStamp;
+          if (!sameGesture && !e.ctrlKey) close();
+        },
+        { passive: true }
+      );
+
+      // deslizar con un dedo cierra; pellizcar, o moverse por la foto ya ampliada, no
+      let startX = 0;
+      let startY = 0;
+      let pinched = false;
+      let moved = false;
+      dialog.addEventListener(
+        "touchstart",
+        (e) => {
+          pinched = e.touches.length > 1;
+          moved = false;
+          startX = e.touches[0].screenX;
+          startY = e.touches[0].screenY;
+        },
+        { passive: true }
+      );
+      dialog.addEventListener(
+        "touchmove",
+        (e) => {
+          // en píxeles de pantalla: con zoom, clientX apenas cambia
+          const { screenX, screenY } = e.touches[0];
+          if (Math.hypot(screenX - startX, screenY - startY) <= 10) return;
+          moved = true;
+          const zoomed = (window.visualViewport?.scale ?? 1) > 1.01;
+          if (!pinched && !zoomed) close();
+        },
+        { passive: true }
+      );
+      // el toque cierra aquí, sin esperar al clic: tras mover la foto ampliada
+      // el navegador puede no mandarlo
+      dialog.addEventListener("touchend", (e) => {
+        if (pinched || moved) return;
+        if (e.cancelable) e.preventDefault();
+        if (performance.now() - toggledAt >= 250) close();
+      });
+
+      // Escape ya cierra de serie, y Enter y Espacio pulsan el botón, que tiene el foco
+      document.addEventListener("keydown", (e) => {
+        const activates = e.key === "Enter" || e.key === " ";
+        const target = e.target as HTMLElement;
+        // mantener la tecla pulsada no debe abrir y cerrar sin parar
+        if (e.repeat) {
+          if (activates && target.closest(".open-image, .lightbox")) {
+            e.preventDefault();
+          }
+          return;
+        }
+        if (!dialog.open) return;
+        if (activates && !target.closest("button")) {
+          e.preventDefault();
+          close();
+        } else if (/^(Arrow|Page|Home$|End$)/.test(e.key)) {
+          close();
+        }
+      });
+    }
 
     const btn = document.getElementById("view-more-btn");
     const more = document.getElementById("more-projects");
     const label = document.getElementById("view-more-label");
-    const arrow = document.getElementById("view-more-arrow");
-    if (btn && more && label && arrow) {
+    if (btn && more && label) {
       btn.addEventListener("click", () => {
         const isHidden = more.hidden;
         more.hidden = !isHidden;
 
-        if (isHidden) {
-          bindOpen(more);
-        }
-
         label.textContent = isHidden
           ? (btn as HTMLElement).dataset.lessLabel || "Ver menos"
           : (btn as HTMLElement).dataset.moreLabel || "Ver más";
-        arrow.style.transform = isHidden ? "rotate(90deg)" : "rotate(0deg)";
       });
     }
   });
 </script>
+
+<style>
+  .lightbox {
+    --frame: 0.5rem;
+    --max-w: calc(100vw - 1.5rem);
+    --max-h: 70vh;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+    user-select: none;
+    background-color: rgb(14 14 14 / 0.6);
+  }
+  :global(.dark) .lightbox {
+    background-color: rgb(0 0 0 / 0.45);
+  }
+  .lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lightbox::backdrop {
+    background: none;
+  }
+
+  .lightbox__box {
+    position: relative;
+    flex: none;
+  }
+  .lightbox__frame {
+    padding: var(--frame);
+    border-radius: 1.25rem;
+    overflow: hidden;
+  }
+  /* entera, sin pasar de su tamaño real */
+  .lightbox__shot {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: calc(var(--max-w) - var(--frame) * 2);
+    max-height: calc(var(--max-h) - var(--frame) * 2);
+    border-radius: 0.75rem;
+  }
+  /* fuera de la esquina, sin tapar la captura */
+  .lightbox__close {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.5rem);
+  }
+  .lightbox__close:focus-visible {
+    outline: 3px solid #fffefb;
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 768px) {
+    .lightbox {
+      --frame: 0.875rem;
+      --max-w: 78vw;
+      --max-h: 80vh;
+    }
+    .lightbox__frame {
+      border-radius: 1.625rem;
+    }
+  }
+  /* en apaisado sobra sitio a los lados */
+  @media (orientation: landscape) {
+    .lightbox {
+      --max-w: 78vw;
+      --max-h: 84vh;
+    }
+    .lightbox__close {
+      top: 0;
+      bottom: auto;
+      right: auto;
+      left: calc(100% + 0.75rem);
+    }
+  }
+</style>

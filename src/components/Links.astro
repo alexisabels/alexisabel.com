@@ -10,6 +10,13 @@ interface Props {
 
 const { links } = Astro.props;
 
+const WASH: Record<string, string> = {
+  GitHub: "#9a9a94",
+  LinkedIn: "#5b9bd8",
+  Email: "#e0704a",
+  CV: "#d8b552",
+};
+
 const icons: { [key: string]: (_props: Record<string, any>) => any } = {
   GithubIcon: GithubIcon,
   LinkedInIcon: LinkedInIcon,
@@ -19,7 +26,7 @@ const icons: { [key: string]: (_props: Record<string, any>) => any } = {
 ---
 
 <nav
-  class="flex flex-wrap items-center gap-5 md:gap-7"
+  class="grid grid-cols-4 md:flex md:flex-col gap-[var(--tile-gap)] h-full"
   aria-label="Enlaces de contacto"
 >
   {
@@ -31,12 +38,19 @@ const icons: { [key: string]: (_props: Record<string, any>) => any } = {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={link.alt}
-          class="group inline-flex items-center gap-2 text-ink hover:text-accent transition-colors"
+          style={`--wash:${WASH[link.alt]}`}
+          class="link-tile tile lit flex flex-col md:flex-row md:flex-1 items-center justify-center md:justify-start gap-2 md:gap-3.5 px-1 py-4 md:px-5 md:py-3 text-ink"
         >
-          <IconComponent class="size-5" />
-          <span class="text-base">{link.alt}</span>
+          <IconComponent class="size-6 md:size-5" />
+          <span class="text-sm md:text-lg font-medium">{link.alt}</span>
         </a>
       );
     })
   }
 </nav>
+
+<style>
+  .link-tile {
+    --tile-radius: 1.25rem;
+  }
+</style>

@@ -13,6 +13,8 @@
       <path
         d="M5.5 3.21l13.04 8.95a.5.5 0 0 1-.16.9l-5.83 1.34a.5.5 0 0 0-.36.3l-2.34 5.6a.5.5 0 0 1-.94-.06L4.85 4.06a.5.5 0 0 1 .65-.85z"
         fill="rgb(var(--accent))"
+        stroke="rgb(var(--paper))"
+        stroke-width="1.25"
       />
     </svg>
   </span>
@@ -28,6 +30,8 @@
       <path
         d="M10 2.5C8.9 2.5 8.5 3.4 8.5 4.5V13H8L5.5 11C4.5 10.3 3 11 3 12.5C3 13 3.2 13.5 3.6 13.9L7.5 18.5C8.6 19.9 10.4 20.5 12 20.5H14.5C17.5 20.5 19.5 18.5 19.5 15.5V10.5C19.5 9.4 18.6 9 17.7 9.5C17.5 9 17 8.5 16.2 8.5C15.4 8.5 14.9 9 14.7 9.5C14.5 9 14 8.5 13.2 8.5C12.7 8.5 12.3 8.7 12 9V4.5C12 3.4 11.1 2.5 10 2.5Z"
         fill="rgb(var(--accent))"
+        stroke="rgb(var(--paper))"
+        stroke-width="1.25"
       />
     </svg>
   </span>
@@ -77,8 +81,6 @@
       />
     </svg>
   </span>
-
-  <span id="custom-cursor-label"></span>
 </div>
 
 <style is:global>
@@ -87,13 +89,6 @@
     *::before,
     *::after {
       cursor: none !important;
-    }
-    dialog,
-    dialog * {
-      cursor: revert !important;
-    }
-    dialog #image-dialog-img {
-      cursor: zoom-out !important;
     }
   }
 </style>
@@ -141,31 +136,6 @@
     display: inline-flex;
   }
 
-  #custom-cursor-label {
-    position: absolute;
-    top: 50%;
-    left: calc(100% + 10px);
-    transform: translateY(-50%);
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.04em;
-    color: rgb(var(--paper));
-    background: rgb(var(--accent));
-    padding: 4px 9px;
-    white-space: nowrap;
-    display: none;
-    pointer-events: none;
-  }
-
-  #custom-cursor.flip-label #custom-cursor-label {
-    left: auto;
-    right: calc(100% + 10px);
-  }
-
-  #custom-cursor.has-label #custom-cursor-label {
-    display: block;
-  }
-
   @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
     #custom-cursor {
       display: none !important;
@@ -176,8 +146,7 @@
 <script>
   document.addEventListener("DOMContentLoaded", () => {
     const cursor = document.getElementById("custom-cursor");
-    const labelEl = document.getElementById("custom-cursor-label");
-    if (!cursor || !labelEl) return;
+    if (!cursor) return;
 
     const supports = window.matchMedia(
       "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
@@ -187,22 +156,12 @@
     type Shape = "default" | "pointer" | "zoom";
 
     let onScreen = false;
-    let dialogOpen = false;
     let hasMoved = false;
-    let lastX = 0;
+    let x = -100;
+    let y = -100;
 
     const updateVisibility = () => {
-      cursor.style.opacity = onScreen && !dialogOpen && hasMoved ? "1" : "0";
-    };
-
-    const updateFlip = () => {
-      if (!cursor.classList.contains("has-label")) {
-        cursor.classList.remove("flip-label");
-        return;
-      }
-      const labelWidth = labelEl.offsetWidth;
-      const wouldOverflow = lastX + 10 + labelWidth > window.innerWidth - 8;
-      cursor.classList.toggle("flip-label", wouldOverflow);
+      cursor.style.opacity = onScreen && hasMoved ? "1" : "0";
     };
 
     const setShape = (shape: Shape) => {
@@ -210,10 +169,16 @@
       cursor.classList.add(`shape-${shape}`);
     };
 
+    // Un dialog abierto va en la capa superior y taparía el cursor: se muda dentro
+    // y vuelve a body al cerrar, sea con Escape, con el botón o pulsando fuera
     document.querySelectorAll("dialog").forEach((dlg) => {
       const obs = new MutationObserver(() => {
-        dialogOpen = !!document.querySelector("dialog[open]");
-        updateVisibility();
+        (document.querySelector("dialog[open]") ?? document.body).append(cursor);
+        // el ratón no se ha movido, pero debajo hay otra cosa
+        const el = document
+          .elementFromPoint(x, y)
+          ?.closest<HTMLElement>("a, button");
+        setShape(el ? getShape(el) : "default");
       });
       obs.observe(dlg, { attributes: true, attributeFilter: ["open"] });
     });
@@ -222,14 +187,14 @@
     document.addEventListener(
       "mousemove",
       (e) => {
-        lastX = e.clientX;
-        cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+        x = e.clientX;
+        y = e.clientY;
+        cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
         if (!hasMoved) hasMoved = true;
         if (!onScreen) {
           onScreen = true;
           updateVisibility();
         }
-        updateFlip();
       },
       { passive: true }
     );
@@ -251,19 +216,6 @@
       }
     });
 
-    const setLabel = (text: string) => {
-      labelEl.textContent = text;
-      cursor.classList.toggle("has-label", !!text);
-      updateFlip();
-    };
-
-    const getLabel = (el: HTMLElement): string => {
-      if (el.dataset.cursorLabel !== undefined) return el.dataset.cursorLabel;
-      const aria = el.getAttribute("aria-label");
-      if (aria && aria.length <= 12) return aria;
-      return "";
-    };
-
     const getShape = (el: HTMLElement): Shape => {
       if (el.classList.contains("open-image")) return "zoom";
       if (el.tagName === "A" || el.tagName === "BUTTON") return "pointer";
@@ -272,16 +224,13 @@
 
     const bindHover = (el: HTMLElement) => {
       const shape = getShape(el);
-      const text = getLabel(el);
       el.addEventListener("mouseenter", () => {
         cursor.classList.add("is-hover");
         setShape(shape);
-        if (text) setLabel(text);
       });
       el.addEventListener("mouseleave", () => {
         cursor.classList.remove("is-hover");
         setShape("default");
-        if (text) setLabel("");
       });
     };
 

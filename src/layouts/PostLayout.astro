@@ -30,7 +30,7 @@ const {
   slug,
 } = Astro.props;
 
-const ogImage = cover ?? "/nueva.png";
+const ogImage = cover ?? "/og.jpg";
 const canonical = new URL(`/blog/${slug}`, Astro.site).toString();
 ---
 
@@ -39,15 +39,12 @@ const canonical = new URL(`/blog/${slug}`, Astro.site).toString();
     <header class="mb-12 md:mb-16">
       {
         draft && (
-          <div class="mb-6 inline-block text-xs font-mono uppercase tracking-label text-accent border border-accent/40 px-2 py-0.5">
-            Borrador — no indexado
+          <div class="mb-6 inline-block text-sm font-medium text-accent border border-accent/40 px-2 py-0.5">
+            Borrador, no indexado
           </div>
         )
       }
       <div class="flex items-start gap-3 md:gap-4 mb-6">
-        <span
-          class="inline-block size-3 md:size-3.5 bg-accent shrink-0 translate-y-[0.5em] md:translate-y-[0.65em]"
-          aria-hidden="true"></span>
         <h1
           class="font-display text-ink font-bold tracking-tight2 leading-[0.98] text-[clamp(2rem,4.5vw,3.5rem)]"
         >
@@ -165,9 +162,9 @@ const canonical = new URL(`/blog/${slug}`, Astro.site).toString();
       author: {
         "@type": "Person",
         name: "Alejandro Isabel",
-        url: "https://alexisabel.com",
+        url: "https://www.alexisabel.com",
       },
-      image: new URL(ogImage, "https://alexisabel.com").toString(),
+      image: new URL(ogImage, "https://www.alexisabel.com").toString(),
       mainEntityOfPage: canonical,
       keywords: tags.join(", "),
     })}

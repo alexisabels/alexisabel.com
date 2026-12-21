@@ -5,7 +5,6 @@ import Presentation from "../components/Presentation.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import Skills from "../components/Skills.astro";
 import Experience from "../components/Experience.astro";
-import About from "../components/About.astro";
 import Projects from "../components/Projects.astro";
 
 const links = [
@@ -28,32 +27,27 @@ const YEAR = new Date().getFullYear();
   <main class="w-full max-w-[1240px] mx-auto">
     <Presentation
       name="Alejandro Isabel"
-      imageUrl="/nueva.png"
+      imageUrl="/nueva.webp"
       links={links}
     />
 
-    <section class="in-view pb-24 md:pb-32">
-      <SectionHeading title="Sobre mí" />
-      <About />
-    </section>
-
-    <section class="in-view pb-24 md:pb-32">
+    <section class="pb-14 md:pb-28">
       <SectionHeading title="Experiencia" />
       <Experience />
     </section>
 
-    <section class="in-view pb-24 md:pb-32">
+    <section class="pb-14 md:pb-28">
       <SectionHeading title="Stack" />
       <Skills />
     </section>
 
-    <section class="in-view pb-24 md:pb-32">
+    <section class="pb-14 md:pb-28">
       <SectionHeading title="Proyectos" />
       <Projects />
     </section>
 
     <footer
-      class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-t border-hairline py-8 md:py-10 text-sm text-ink-muted"
+      class="flex items-center justify-between gap-4 border-t border-hairline py-8 md:py-10 text-sm text-ink-muted"
     >
       <span>© {YEAR} Alejandro Isabel</span>
       <span>Toledo, España</span>

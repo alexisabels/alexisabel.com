@@ -39,13 +39,13 @@ export default defineConfig({
   integrations: [
     tailwind(),
     sitemap({
-      filter: (page) => !page.includes("/keystatic"),
+      filter: (page) => !page.includes("/keystatic") && !page.includes("/blog"),
     }),
     mdx(),
     react(),
     ...(isDev || enableKeystaticInProd ? [keystaticUIOnly()] : []),
   ],
-  site: "https://alexisabel.com",
+  site: "https://www.alexisabel.com",
   output: "hybrid",
   // Todo el CSS va dentro del HTML: en Vercel una de las hojas enlazadas
   // no llegaba a publicarse y la portada salía sin estilos.

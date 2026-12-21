@@ -3,8 +3,8 @@
    .grain  capa de grano; funciona sobre cualquier fondo
    .field  degradado de tres tintas: --c1 (base), --c2 y --c3 */
 :root {
-  --tile-radius: 1.75rem;
-  --tile-gap: 0.75rem;
+  --tile-radius: 1.5rem;
+  --tile-gap: 0.625rem;
   --grain-opacity: 0.46;
   /* mismo ruido como máscara: sirve para pintar el grano de un color concreto */
   --speckle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.35' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 4 0 0 0 -1.9'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -13,6 +13,7 @@
 
 @media (min-width: 768px) {
   :root {
+    --tile-radius: 1.75rem;
     --tile-gap: 1rem;
   }
 }
@@ -58,4 +59,92 @@
 }
 .bento[hidden] {
   display: none;
+}
+
+/* Color de marca con grano en la esquina de la tesela.
+   .wash  siempre encendido      .lit  solo al pasar por encima
+   --wash (claro) y --tint (oscuro) */
+.wash,
+.lit {
+  --glow: 70% 65% at 100% 0%;
+}
+.lit {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  --glow: 95% 130% at 100% 0%;
+}
+.lit > * {
+  position: relative;
+  z-index: 1;
+}
+.lit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  display: none;
+}
+.lit:is(:hover, :active, :focus-visible)::before {
+  display: block;
+}
+.wash,
+.lit:is(:hover, :active, :focus-visible) {
+  background-image: radial-gradient(
+    var(--glow),
+    color-mix(in srgb, var(--wash) var(--wash-amount, 34%), transparent),
+    transparent 100%
+  );
+}
+.lit {
+  --wash-amount: 55%;
+}
+/* En claro el grano se pinta con el color de la marca: en gris parecía suciedad.
+   Se apaga a la vez que el velo para no llegar al texto. */
+.wash::before,
+.lit::before {
+  background: var(--wash);
+  mix-blend-mode: normal;
+  opacity: 0.5;
+  -webkit-mask-image: var(--speckle), radial-gradient(var(--glow), #000, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--speckle), radial-gradient(var(--glow), #000, transparent 100%);
+  mask-size: 240px 240px, 100% 100%;
+  mask-composite: intersect;
+}
+.dark .wash,
+.dark .lit:is(:hover, :active, :focus-visible) {
+  background-image: radial-gradient(
+    var(--glow),
+    color-mix(in srgb, var(--tint, var(--wash)) var(--tint-amount, 24%), transparent),
+    transparent 100%
+  );
+}
+.dark .lit {
+  --tint-amount: 45%;
+}
+.dark .wash::before,
+.dark .lit::before {
+  background: var(--grain) 0 0 / 240px 240px;
+  mix-blend-mode: overlay;
+  opacity: var(--grain-opacity);
+  -webkit-mask-image: radial-gradient(var(--glow), #000, transparent 100%);
+  -webkit-mask-composite: source-over;
+  mask-image: radial-gradient(var(--glow), #000, transparent 100%);
+  mask-size: 100% 100%;
+  mask-composite: add;
+}
+
+/* En táctil el :hover se queda pegado después de tocar: allí solo se enciende al pulsar */
+@media (hover: none) {
+  .lit:hover:not(:active, :focus-visible) {
+    background-image: none;
+  }
+  .lit:hover:not(:active, :focus-visible)::before {
+    display: none;
+  }
+  .dark .lit:hover:not(:active, :focus-visible) {
+    background-image: none;
+  }
 }

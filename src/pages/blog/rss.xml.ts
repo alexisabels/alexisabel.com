@@ -13,7 +13,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: "Alejandro Isabel · Blog",
     description:
-      "Notas sobre desarrollo de software, agentes IA y herramientas que me hacen mejor ingeniero.",
+      "Notas sobre desarrollo de software, agentes de IA y herramientas.",
     site: context.site!,
     items: sorted.map((post) => ({
       title: post.data.title,

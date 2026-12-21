@@ -3,10 +3,10 @@ import SunIcon from "./icons/Sun.astro";
 import MoonIcon from "./icons/Moon.astro";
 ---
 
-<div class="fixed top-4 right-4 md:top-6 md:right-6 z-50">
+<div class="absolute top-7 right-7 md:fixed md:top-6 md:right-6 z-50">
   <button
     id="theme-toggle-btn"
-    class="relative flex items-center justify-center size-10 rounded-full border border-hairline bg-paper/70 backdrop-blur-sm text-ink hover:border-accent hover:text-accent transition-colors"
+    class="relative flex items-center justify-center size-10 rounded-full border border-hairline bg-paper text-ink hover:bg-ink hover:text-paper"
     aria-label="Cambiar tema"
   >
     <SunIcon id="icon-sun" class="theme-toggle-icon size-4" />
